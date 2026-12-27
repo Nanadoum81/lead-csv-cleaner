@@ -1,0 +1,9 @@
+name,phone,email,source
+Mike's Roofing,(203) 555-0142,mike@mikesroofing.example,Google
+Mikes Roofing,203-555-0142,mike@mikesroofing.example,Google
+Sunny Day Spa,2035550199,hello@sunnyday.example,Instagram
+Sunny Day Spa,(203) 555-0199,hello@sunnyday.example,Facebook
+Joe's Pizza,555-0134,,Walk-in
+Joe's Pizza,(203) 555-0134,joe@joespizza.example,Google
+Bright Dental,,frontdesk@brightdental.example,Referral
+Bright Dental,203 555 0177,frontdesk@brightdental.example,Referral
