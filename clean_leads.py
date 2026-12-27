@@ -29,11 +29,12 @@ def main():
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
 
-    seen_phones, seen_emails, clean = set(), set(), []
+    seen_phones, seen_emails, clean, dropped = set(), set(), [], []
     for row in rows:
         phone = normalize_phone(row.get("phone", ""))
         email = (row.get("email") or "").strip().lower()
         if (phone and phone in seen_phones) or (email and email in seen_emails):
+            dropped.append(row.get("name", ""))
             continue
         if phone:
             seen_phones.add(phone)
@@ -49,6 +50,8 @@ def main():
 
     print(f"Read {len(rows)} rows -> {len(clean)} unique leads "
           f"({len(rows) - len(clean)} duplicates removed)")
+    for name in dropped:
+        print(f"  dropped duplicate: {name}")
     print("Wrote clean_leads.csv")
 
 
